@@ -1,0 +1,6 @@
+{
+  "name": "hud-labo",
+  "version": "0.1.0",
+  "description": "Thème HUD de labo futuriste (bleu électrique + vert, anneaux holographiques animés) et panneau de jauges de consommation réglable et masquable.",
+  "types": "./types/index.d.ts"
+}

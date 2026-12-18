@@ -1,0 +1,5 @@
+{
+  "name": "sherlock-web-mods",
+  "owner": { "name": "JmBks" },
+  "plugins": [{ "name": "hud-labo", "source": "./mods/hud-labo" }]
+}
