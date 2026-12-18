@@ -1,6 +1,6 @@
 # HUD Labo
 
-Thème sombre façon labo holographique (bleu électrique + vert) pour l'app Claude : grille, anneaux qui tournent lentement, balayage radar, ligne de scan. Aucun logo officiel.
+Thème façon labo holographique (bleu électrique + vert), en clair comme en sombre, pour l'app Claude : grille, anneaux qui tournent lentement, balayage radar, ligne de scan. Aucun logo officiel.
 
 Panneau « HUD · Consommation » : une jauge par limite (fenêtre 5 h, semaine…) avec utilisé, restant et heure de réinitialisation, plus la jauge du contexte. Couleur : vert, puis bleu, ambre au‑delà du seuil, rouge à 100 %. Alerte (toast) au passage du seuil.
 
