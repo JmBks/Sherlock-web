@@ -282,10 +282,32 @@ export const register: Register = on => {
 
         return { text: 'HUD affiché.' }
       case 'on':
-      case 'afficher':
-        await show($)
+      case 'afficher': {
+        await save($, x => ({ ...x, visible: true }))
+        const o = await $.ui.open({ id: PANE, title: TITLE })
 
-        return { text: 'HUD affiché.' }
+        return { text: o.isPlaced ? 'HUD affiché.' : `HUD ouvert mais pas dessiné : ${o.reason}` }
+      }
+      case 'diag': {
+        const surfaces = await $.session.surfaces()
+        const o = await $.ui.open({ id: PANE, title: TITLE })
+        let th = ''
+
+        try {
+          const t = await $.theme.set({ ...BASE, style: STYLE })
+          th = t.isDrawn ? 'thème : dessiné' : `thème : non dessiné (${t.reason})`
+        } catch (error) {
+          th = `thème refusé : ${String(error)}`
+        }
+
+        return {
+          text: [
+            `surfaces : ${surfaces.length > 0 ? surfaces.join(', ') : 'aucune'}`,
+            o.isPlaced ? 'panneau : placé' : `panneau : non placé (${o.reason})`,
+            th,
+          ].join('\n'),
+        }
+      }
       case 'off':
       case 'masquer':
         await hide($)
